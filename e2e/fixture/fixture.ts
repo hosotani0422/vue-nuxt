@@ -18,9 +18,11 @@ export default class Fixture {
     await this.page.goto(`/list1111111111111`);
   }
   public async longClick(locator: Locator): Promise<void> {
-    await locator.dispatchEvent(`touchstart`);
+    const box = (await locator.boundingBox())!;
+    const touch = [{ identifier: 0, clientX: box.x + box.width / 2, clientY: box.y + box.height / 2 }];
+    await locator.dispatchEvent(`touchstart`, { touches: touch, changedTouches: touch });
     await this.page.waitForTimeout(500);
-    await locator.dispatchEvent(`touchend`);
+    await locator.dispatchEvent(`touchend`, { touches: [], changedTouches: touch });
   }
   public async dragDrop(from: Locator, to: Locator): Promise<void> {
     await from.hover();

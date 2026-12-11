@@ -9,6 +9,7 @@ import { fileURLToPath } from "url";
 const config: StorybookConfig = {
   stories: [`./stories/**/*.stories.ts`],
   framework: `@storybook/vue3-vite`,
+  addons: [`@storybook/addon-vitest`],
   viteFinal: async (config) => {
     const { default: tailwindcss } = await import(`@tailwindcss/vite`);
     const __filename = fileURLToPath(import.meta.url);

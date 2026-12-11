@@ -2,14 +2,15 @@ import { vi, beforeEach, afterEach, describe, it, expect } from "vitest";
 import date from "@/store/popup/date";
 import fixture from "../../../fixture/base";
 
+vi.mock(`vue-router`, () => ({
+  useRoute: () => ({
+    params: { listId: `list1111111111111`, mainId: `main1111111111111` },
+  }),
+  useRouter: () => ({ push: () => {}, replace: () => {}, back: () => {} }),
+}));
+
 beforeEach(async () => {
   await fixture.init();
-  vi.mock(`vue-router`, () => ({
-    useRoute: () => ({
-      params: { listId: `list1111111111111`, mainId: `main1111111111111` },
-    }),
-    useRouter: () => ({ push: () => {}, replace: () => {}, back: () => {} }),
-  }));
 });
 
 afterEach(() => {

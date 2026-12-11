@@ -9,8 +9,9 @@ export default defineConfig({
     globals: true,
     include: [`unit/test/**/*.test.ts`],
     environment: `happy-dom`,
+    execArgv: [`--no-experimental-webstorage`],
     alias: {
-      "@": path.join(__dirname, `../app`),
+      "@": path.join(import.meta.dirname, `../app`),
     },
   },
   plugins: [

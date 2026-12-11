@@ -8,17 +8,18 @@ import dialog from "@/store/popup/dialog";
 import notice from "@/store/popup/notice";
 import fixture from "../../../fixture/base";
 
+vi.mock(`vue-router`, () => ({
+  useRouter: () => ({
+    push: () => {},
+    back: () => {},
+    currentRoute: { value: { params: { listId: `list1111111111111`, mainId: `main1111111111111` } } },
+  }),
+}));
+
 beforeEach(async () => {
   await fixture.init();
   await fixture.loadData();
   vi.stubGlobal(`process`, { client: true });
-  vi.mock(`vue-router`, () => ({
-    useRouter: () => ({
-      push: () => {},
-      back: () => {},
-      currentRoute: { value: { params: { listId: `list1111111111111`, mainId: `main1111111111111` } } },
-    }),
-  }));
 });
 
 afterEach(() => {

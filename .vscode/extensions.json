@@ -8,6 +8,7 @@
     "csstools.postcss",
     "bradlc.vscode-tailwindcss",
     "vue.volar",
-    "ms-playwright.playwright"
+    "ms-playwright.playwright",
+    "anthropic.claude-code"
   ]
 }
