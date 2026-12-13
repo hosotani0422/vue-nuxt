@@ -16,5 +16,6 @@ export default {
       },
     ],
     "nesting-selector-no-missing-scoping-root": null,
+    "at-rule-prelude-no-invalid": null,
   },
 };

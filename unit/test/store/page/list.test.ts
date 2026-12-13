@@ -10,17 +10,18 @@ import IconList from "@/components/icon/list.vue";
 import IconInbox from "@/components/icon/inbox.vue";
 import IconTrash from "@/components/icon/trash.vue";
 
+vi.mock(`vue-router`, () => ({
+  useRouter: () => ({
+    push: () => {},
+    back: () => {},
+    currentRoute: { value: { params: { listId: `list1111111111111`, mainId: `main1111111111111` } } },
+  }),
+}));
+
 beforeEach(async () => {
   await fixture.init();
   await fixture.loadData();
   vi.stubGlobal(`process`, { client: true });
-  vi.mock(`vue-router`, () => ({
-    useRouter: () => ({
-      push: () => {},
-      back: () => {},
-      currentRoute: { value: { params: { listId: `list1111111111111`, mainId: `main1111111111111` } } },
-    }),
-  }));
 });
 
 afterEach(() => {

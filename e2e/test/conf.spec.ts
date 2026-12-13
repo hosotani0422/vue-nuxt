@@ -249,7 +249,7 @@ test.describe(`conf`, () => {
       await expect(download).toBe(upload);
     });
     test(`save/server`, async ({ page }) => {
-      await page.route(`/api/backup`, async (route) => {
+      await page.route(`/backup`, async (route) => {
         await route.fulfill();
       });
       await page.getByLabel(`conf`).getByRole(`listitem`).nth(5).getByRole(`button`, { name: `サーバー` }).click();
@@ -272,7 +272,7 @@ test.describe(`conf`, () => {
       ).toBeChecked();
     });
     test(`load/server`, async ({ page }) => {
-      await page.route(`/api/backup`, async (route) => {
+      await page.route(`/backup`, async (route) => {
         await route.fulfill({ body: fs.readFileSync(`./e2e/memotea.bak`, `utf8`) });
       });
       await page.getByLabel(`conf`).getByRole(`listitem`).nth(2).getByRole(`radio`, { name: `明` }).check();

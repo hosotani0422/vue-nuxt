@@ -6,6 +6,14 @@ import main from "@/store/page/main";
 import sub from "@/store/page/sub";
 import conf from "@/store/page/conf";
 
+vi.mock(`vue-router`, () => ({
+  useRouter: () => ({
+    push: () => {},
+    back: () => {},
+    currentRoute: { value: { params: { listId: `list1111111111111`, mainId: `main1111111111111` } } },
+  }),
+}));
+
 export default class Base {
   public static async init(): Promise<void> {
     await app.handle.init();
@@ -20,12 +28,5 @@ export default class Base {
   }
   public static setRouter(): void {
     vi.stubGlobal(`process`, { client: true });
-    vi.mock(`vue-router`, () => ({
-      useRouter: () => ({
-        push: () => {},
-        back: () => {},
-        currentRoute: { value: { params: { listId: `list1111111111111`, mainId: `main1111111111111` } } },
-      }),
-    }));
   }
 }

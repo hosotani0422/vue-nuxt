@@ -1,14 +1,12 @@
-name: CI/CD
+name: Continuous Integration
 on:
-  push:
-    branches: [main]
   pull_request:
-    branches: [main]
+    types: [opened, synchronize, reopened]
 # GitHubPagesへのデプロイを許可
 permissions:
+  id-token: write
   contents: read
   pages: write
-  id-token: write
 jobs:
   build:
     timeout-minutes: 60
@@ -23,7 +21,7 @@ jobs:
       - name: Setup Pnpm
         uses: pnpm/action-setup@v3
         with:
-          version: 10.34.1
+          version: 12.29.0
       - name: Install Dependency
         run: pnpm install
       - name: Build App

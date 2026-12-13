@@ -81,7 +81,7 @@ const useStore = defineStore(`conf`, () => {
         cancel: i18next.t(`button.cancel`),
         callback: {
           ok: async () => {
-            await $fetch(`/api/backup`, {
+            await $fetch(`/backup`, {
               method: `post`,
               body: {
                 name: app.refer.constant.app.backup,
@@ -136,7 +136,7 @@ const useStore = defineStore(`conf`, () => {
         cancel: i18next.t(`button.cancel`),
         callback: {
           ok: async () => {
-            const response = await $fetch(`/api/backup`, { method: `get` });
+            const response = await $fetch(`/backup`, { method: `get` });
             const lines = response.split(`\n`);
             list.state.data = JSON.parse(lines[1]!);
             main.state.data = JSON.parse(lines[2]!);

@@ -4,12 +4,12 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
   ssr: process.env.npm_lifecycle_event !== `generate`,
-  rootDir: `app`,
-  buildDir: `../.nuxt`,
+  srcDir: `app`,
+  buildDir: `./.nuxt`,
   nitro: {
     output: {
-      dir: `../.output`,
-      publicDir: `../dist`,
+      dir: `./.output`,
+      publicDir: `./dist`,
     },
   },
   app: {
@@ -29,9 +29,6 @@ export default defineNuxtConfig({
     },
     plugins: [tailwindcss()],
   },
-  typescript: {
-    shim: false,
-  },
   modules: [`@pinia/nuxt`, `@vite-pwa/nuxt`],
   imports: {
     presets: [
@@ -40,9 +37,6 @@ export default defineNuxtConfig({
         imports: [`createPinia`],
       },
     ],
-  },
-  devtools: {
-    enabled: true,
   },
   pwa: {
     registerType: `autoUpdate`,
