@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import app from "@/store/page/app";
+import app from "@/store/app";
 import main from "@/store/page/main";
 import sub from "@/store/page/sub";
 </script>

@@ -1,4 +1,4 @@
-import app from "@/store/page/app";
+import app from "@/store/app";
 
 const refer: {
   init: typeof store.state;
@@ -38,7 +38,7 @@ const refer: {
   },
 };
 
-const useStore = defineStore(`dialog`, () => {
+const useStore = defineStore(`popup/dialog`, () => {
   const state: {
     open: boolean;
     init: boolean;

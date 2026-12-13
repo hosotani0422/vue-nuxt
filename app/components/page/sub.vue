@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import i18next from "i18next";
-import storeApp from "@/store/page/app";
+import storeApp from "@/store/app";
 import storeMain from "@/store/page/main";
 import storeSub from "@/store/page/sub";
 defineOptions({

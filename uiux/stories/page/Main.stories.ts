@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/vue3";
 import PageMain from "@/components/page/main.vue";
-import app from "@/store/page/app";
+import app from "@/store/app";
 import list from "@/store/page/list";
 import main from "@/store/page/main";
 import mock from "../../mock/mock";

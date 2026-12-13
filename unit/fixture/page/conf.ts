@@ -1,6 +1,6 @@
 import { mount } from "@vue/test-utils";
 import Base from "../base";
-import app from "@/store/page/app";
+import app from "@/store/app";
 import conf from "@/store/page/conf";
 import PageConf from "@/components/page/conf.vue";
 

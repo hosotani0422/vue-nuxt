@@ -1,7 +1,7 @@
 import * as datefns from "date-fns";
 import lodash from "lodash";
 import i18next from "i18next";
-import app from "@/store/page/app";
+import app from "@/store/app";
 import list from "@/store/page/list";
 import sub from "@/store/page/sub";
 import conf from "@/store/page/conf";
@@ -31,7 +31,7 @@ const refer: {
   drag: {},
 };
 
-const useStore = defineStore(`main`, () => {
+const useStore = defineStore(`page/main`, () => {
   const state: {
     data: {
       [K: string]: {

@@ -1,6 +1,6 @@
 import { mount } from "@vue/test-utils";
 import Base from "../base";
-import app from "@/store/page/app";
+import app from "@/store/app";
 import main from "@/store/page/main";
 import sub from "@/store/page/sub";
 import PageSub from "@/components/page/sub.vue";
@@ -21,7 +21,7 @@ export default class Sub extends Base {
                 hide: arg.subId === `sub1111111111111`,
               };
             },
-            classLimit: () => `text-theme-care`,
+            classLimit: () => ({ "text-theme-care": true, "text-theme-warn": false }),
             textMemo: sub.render.textMemo,
             textAlarm: sub.render.textAlarm,
           },

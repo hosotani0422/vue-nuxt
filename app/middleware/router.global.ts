@@ -1,4 +1,4 @@
-import app from "@/store/page/app";
+import app from "@/store/app";
 
 export default defineNuxtRouteMiddleware(async () => {
   if (process.client) {

@@ -1,7 +1,7 @@
 import { describe, test, expect } from "vitest";
 import { mount } from "@vue/test-utils";
 import fixture from "../../../fixture/page/list";
-import app from "@/store/page/app";
+import app from "@/store/app";
 import list from "@/store/page/list";
 
 const it = test.extend<{ wrapper: ReturnType<typeof mount> }>({

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import app from "@/store/page/app";
+import app from "@/store/app";
 import date from "@/store/popup/date";
 import time from "@/store/popup/time";
 import dialog from "@/store/popup/dialog";

@@ -1,6 +1,6 @@
 import * as datefns from "date-fns";
 import i18next from "i18next";
-import app from "@/store/page/app";
+import app from "@/store/app";
 
 const refer: {
   init: typeof store.state;
@@ -24,7 +24,7 @@ const refer: {
   callback: () => ``,
 };
 
-const useStore = defineStore(`date`, () => {
+const useStore = defineStore(`popup/date`, () => {
   const state: {
     open: boolean;
     select: string;
@@ -46,7 +46,7 @@ const useStore = defineStore(`date`, () => {
     ),
     getWeek: computed(() => (): string[] => {
       const week: ReturnType<typeof render.getWeek> = [];
-      for (const id of i18next.t(`date.sort`, { returnObjects: true })) {
+      for (const id of i18next.t(`date.sort`, { returnObjects: true }) as string[]) {
         week.push(i18next.t(`date.data.${id}`));
       }
       return week;

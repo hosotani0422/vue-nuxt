@@ -1,7 +1,7 @@
 import * as datefns from "date-fns";
 import lodash from "lodash";
 import i18next from "i18next";
-import app from "@/store/page/app";
+import app from "@/store/app";
 import main from "@/store/page/main";
 import sub from "@/store/page/sub";
 import conf from "@/store/page/conf";
@@ -42,7 +42,7 @@ const refer: {
   swipe: {},
 };
 
-const useStore = defineStore(`list`, () => {
+const useStore = defineStore(`page/list`, () => {
   const state: {
     data: {
       sort: string[];

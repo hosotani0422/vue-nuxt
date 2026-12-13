@@ -64,14 +64,15 @@
 ## 保守/管理
 
 - Husky\
-  Gitコミット時にリンター（prettier、stylelint、ESLint）が実施される\
+  Gitコミット時にリンター（prettier、stylelint、ESLint、typecheck）が実施される\
   これらが正常に動作しない場合コミットは回避される\
   ※ テストは実行時間が長い為、コミット時には実施しない
 
 - CI/CD\
-  GitHubプルリクマージ時にリンター（prettier、stylelint、ESLint）、テスト（vitest、vue/test-utils、playwright、storybook）が実施される\
+  GitHubのPRマージ時にリンター（prettier、stylelint、ESLint、typecheck）、テスト（storybook、vitest、vue/test-utils、playwright）が実施される\
   これらが正常に動作しない場合マージは回避される
 
 - UI管理\
-  GitHubプルリクマージ時にStorybookのデプロイが行われる為、以下URLにてデザインを確認可能\
+  GitHubのPRマージ時にアプリとStorybookのデプロイが行われる為、以下URLにて動作確認可能\
   https://hosotani422.github.io/vue-nuxt/
+  https://hosotani422.github.io/vue-nuxt/storybook/

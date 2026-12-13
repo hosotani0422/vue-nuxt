@@ -16,7 +16,7 @@ const refer: {
   callback: () => ``,
 };
 
-const useStore = defineStore(`time`, () => {
+const useStore = defineStore(`popup/time`, () => {
   const state: {
     open: boolean;
     hour: number;
