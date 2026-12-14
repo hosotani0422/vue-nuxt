@@ -1,7 +1,7 @@
 import * as datefns from "date-fns";
 import lodash from "lodash";
 import i18next from "i18next";
-import app from "@/store/page/app";
+import app from "@/store/app";
 import main from "@/store/page/main";
 import conf from "@/store/page/conf";
 import date from "@/store/popup/date";
@@ -41,7 +41,7 @@ const refer: {
   swipe: {},
 };
 
-const useStore = defineStore(`sub`, () => {
+const useStore = defineStore(`page/sub`, () => {
   const state: {
     data: {
       [K: string]: {
@@ -211,10 +211,10 @@ const useStore = defineStore(`sub`, () => {
         message: ``,
         check: {
           all: true,
-          sort: i18next.t(`dialog.alarm.sort`, { returnObjects: true }),
+          sort: i18next.t(`dialog.alarm.sort`, { returnObjects: true }) as string[],
           data: (() => {
             const data: (typeof dialog)[`state`][`check`][`data`] = {};
-            for (const id of i18next.t(`dialog.alarm.sort`, { returnObjects: true })) {
+            for (const id of i18next.t(`dialog.alarm.sort`, { returnObjects: true }) as string[]) {
               data[id] = {
                 check: main.state.data[app.render.listId()]!.data[app.render.mainId()]!.alarm.includes(id),
                 title: i18next.t(`dialog.alarm.data.${id}.label`),

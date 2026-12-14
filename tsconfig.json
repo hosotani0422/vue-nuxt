@@ -49,8 +49,6 @@
     // "rootDir": "./",
     /* Specify how TypeScript looks up a file from a given module specifier. */
     "moduleResolution": "bundler",
-    /* Specify the base directory to resolve non-relative module names. */
-    "baseUrl": ".",
     "paths": {
       "~~": ["./app"],
       "~~/*": ["./app/*"],
@@ -60,19 +58,19 @@
       "~/*": ["./app/*"],
       "@": ["./app"],
       "@/*": ["./app/*"],
-      "assets": ["app/assets"],
-      "assets/*": ["app/assets/*"],
-      "public": ["app/public"],
-      "public/*": ["app/public/*"],
-      "#app": ["node_modules/nuxt/dist/app"],
-      "#app/*": ["node_modules/nuxt/dist/app/*"],
-      "vue-demi": ["node_modules/nuxt/dist/app/compat/vue-demi"],
-      "#head": ["node_modules/nuxt/dist/head/runtime"],
-      "#head/*": ["node_modules/nuxt/dist/head/runtime/*"],
-      "#imports": [".nuxt/imports"],
-      "#build": [".nuxt"],
-      "#build/*": [".nuxt/*"],
-      "#components": [".nuxt/components"]
+      "assets": ["./app/assets"],
+      "assets/*": ["./app/assets/*"],
+      "public": ["./app/public"],
+      "public/*": ["./app/public/*"],
+      "#app": ["./node_modules/nuxt/dist/app"],
+      "#app/*": ["./node_modules/nuxt/dist/app/*"],
+      "vue-demi": ["./node_modules/nuxt/dist/app/compat/vue-demi"],
+      "#head": ["./node_modules/nuxt/dist/head/runtime"],
+      "#head/*": ["./node_modules/nuxt/dist/head/runtime/*"],
+      "#imports": ["./.nuxt/imports"],
+      "#build": ["./.nuxt"],
+      "#build/*": ["./.nuxt/*"],
+      "#components": ["./.nuxt/components"]
     },
     /* Allow multiple folders to be treated as one when resolving modules. */
     // "rootDirs": [],
@@ -203,6 +201,6 @@
     /* Skip type checking all .d.ts files. */
     "skipLibCheck": true
   },
-  "include": ["./.nuxt/nuxt.d.ts", "./**/*"],
+  "include": ["./.nuxt/nuxt.d.ts", "./.nuxt/nuxt.node.d.ts", "./**/*"],
   "exclude": ["./.nuxt/dist"]
 }

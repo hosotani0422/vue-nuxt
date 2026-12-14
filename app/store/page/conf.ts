@@ -1,5 +1,5 @@
 import i18next from "i18next";
-import app from "@/store/page/app";
+import app from "@/store/app";
 import list from "@/store/page/list";
 import main from "@/store/page/main";
 import sub from "@/store/page/sub";
@@ -25,7 +25,7 @@ const refer: {
   swipe: {},
 };
 
-const useStore = defineStore(`conf`, () => {
+const useStore = defineStore(`page/conf`, () => {
   const state: {
     data: {
       size: 1 | 2 | 3;
@@ -81,7 +81,7 @@ const useStore = defineStore(`conf`, () => {
         cancel: i18next.t(`button.cancel`),
         callback: {
           ok: async () => {
-            await $fetch(`/backup`, {
+            await app.handle.fetch(`/backup`, {
               method: `post`,
               body: {
                 name: app.refer.constant.app.backup,
@@ -136,7 +136,7 @@ const useStore = defineStore(`conf`, () => {
         cancel: i18next.t(`button.cancel`),
         callback: {
           ok: async () => {
-            const response = await $fetch(`/backup`, { method: `get` });
+            const response = await app.handle.fetch(`/backup`, { method: `get` });
             const lines = response.split(`\n`);
             list.state.data = JSON.parse(lines[1]!);
             main.state.data = JSON.parse(lines[2]!);

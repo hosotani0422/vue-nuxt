@@ -12,7 +12,7 @@ const refer: {
   callback: () => ``,
 };
 
-const useStore = defineStore(`notice`, () => {
+const useStore = defineStore(`popup/notice`, () => {
   const state: {
     open: boolean;
     message: string;

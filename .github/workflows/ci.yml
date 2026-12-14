@@ -25,7 +25,7 @@ jobs:
       - name: Install Dependency
         run: pnpm install
       - name: Build App
-        run: pnpm generate
+        run: pnpm build:pages
       - name: Upload App
         uses: actions/upload-pages-artifact@v3
         with:
@@ -38,6 +38,8 @@ jobs:
         run: pnpm lint:style
       - name: Lint Eslint
         run: pnpm lint:script
+      - name: Lint Type
+        run: pnpm lint:type
       - name: Test Storybook
         run: pnpm test:uiux
       - name: Test Vitest

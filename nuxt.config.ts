@@ -40,6 +40,9 @@ export default defineNuxtConfig({
   },
   pwa: {
     registerType: `autoUpdate`,
+    workbox: {
+      navigateFallbackDenylist: [/\/storybook\//],
+    },
     manifest: {
       id: `jp.memotea`,
       name: `Memotea`,

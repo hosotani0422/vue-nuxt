@@ -1,6 +1,6 @@
 import { vi } from "vitest";
 import fs from "fs";
-import app from "@/store/page/app";
+import app from "@/store/app";
 import list from "@/store/page/list";
 import main from "@/store/page/main";
 import sub from "@/store/page/sub";

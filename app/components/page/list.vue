@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import storeApp from "@/store/page/app";
+import storeApp from "@/store/app";
 import storeList from "@/store/page/list";
 defineOptions({
   inheritAttrs: false,

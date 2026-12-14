@@ -1,3 +1,4 @@
+import type { TypedInternalResponse } from "nitropack/types";
 import * as Vue from "vue";
 import i18next from "i18next";
 import * as Zod from "zod";
@@ -110,6 +111,22 @@ const useStore = defineStore(`app`, () => {
       await main.handle.init();
       await list.handle.init();
       handle.clearTrash();
+    },
+    fetch: async <R extends string, M extends `get` | `post` | `put` | `delete` = `get`>(
+      url: R,
+      options: {
+        method?: M;
+        body?: Record<string, unknown>;
+        query?: Record<string, unknown>;
+      } = {},
+    ): Promise<TypedInternalResponse<`${R}`, unknown, M>> => {
+      const response = await $fetch<unknown, string>(url, {
+        method: options.method || `get`,
+        body: options.body,
+        query: options.query,
+        timeout: 60000,
+      });
+      return response as never;
     },
     getDuration: (): number => {
       if (conf.state.data.speed === 1) {
