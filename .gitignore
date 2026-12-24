@@ -1,17 +1,8 @@
-# Nuxt dev/build outputs
-.output
-.data
-.nuxt
-.nitro
-.cache
-dist
-
 # Node dependencies
 node_modules
 
-# Logs
-logs
-*.log
+# outputs
+/generate/
 
 # Misc
 .DS_Store
@@ -22,11 +13,3 @@ logs
 .env
 .env.*
 !.env.example
-
-/test-results/
-/playwright/report/
-/playwright/.cache/
-coverage
-auto-imports.d.ts
-components.d.ts
-.storybook
