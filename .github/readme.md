@@ -73,6 +73,5 @@
   これらが正常に動作しない場合マージは回避される
 
 - UI管理\
-  GitHubのPRマージ時にアプリとStorybookのデプロイが行われる為、以下URLにて動作確認可能\
+  GitHubのPRマージ時にアプリのデプロイが行われる為、以下URLにて動作確認可能\
   https://hosotani422.github.io/vue-nuxt/
-  https://hosotani422.github.io/vue-nuxt/storybook/

@@ -5,8 +5,7 @@
 ## このリポジトリの役割
 
 「Memotea」— メモ帳・TODO アプリ（Nuxt 4 + Vue 3）。バックエンドは持たず、データはブラウザの `localStorage` に保存する。
-PWA（`@vite-pwa/nuxt`）として動作し、`pnpm build:pages`（`generate` の静的出力＋ Storybook）を GitHub Pages
-（`/vue-nuxt/`、Storybook は `/vue-nuxt/storybook/`）にデプロイする。
+PWA（`@vite-pwa/nuxt`）として動作し、`pnpm generate` の静的出力を GitHub Pages（`/vue-nuxt/`）にデプロイする。
 
 ## よく使うコマンド
 
@@ -16,19 +15,18 @@ PWA（`@vite-pwa/nuxt`）として動作し、`pnpm build:pages`（`generate` �
 ```sh
 pnpm install          # 依存関係のインストール（postinstall で nuxt prepare、prepare で husky install と playwright install）
 pnpm dev              # 開発サーバ起動（:3000）
-pnpm build            # 本番ビルド（SSR）
-pnpm generate         # 静的サイト生成（ssr: false の SPA・baseURL=/vue-nuxt/、出力先 dist/、GitHub Pages 用）
+pnpm build            # 本番ビルド（SSR、出力先 generate/.output/）
+pnpm generate         # 静的サイト生成（ssr: false の SPA・baseURL=/vue-nuxt/、出力先 generate/dist/、GitHub Pages 用）
 pnpm preview          # ビルド結果のプレビュー
 pnpm lint:format      # Prettier チェック（fix:format で自動整形）
 pnpm lint:style       # Stylelint チェック（fix:style で自動修正）
 pnpm lint:script      # ESLint チェック（fix:script で自動修正）
 pnpm lint:type        # 型チェック（nuxt typecheck = vue-tsc。自動修正なし）
 pnpm test:unit        # Vitest（unit/）
-pnpm test:coverage    # Vitest + カバレッジ
-pnpm test:e2e         # Playwright（e2e/、webServer として pnpm dev を起動）
+pnpm test:coverage    # Vitest + カバレッジ（出力先 generate/coverage/）
+pnpm test:e2e         # Playwright（e2e/、webServer として pnpm dev を起動。出力先 generate/test-results/）
 pnpm uiux             # Storybook 起動（:6006）
-pnpm build:uiux       # Storybook の静的ビルド（出力先 .storybook/）
-pnpm build:pages      # GitHub Pages 用ビルド（generate のあと Storybook を dist/storybook/ に出力）
+pnpm build:uiux       # Storybook の静的ビルド（出力先 generate/storybook/）
 pnpm test:uiux        # Vitest addon（ブラウザモード・Chromium）で全ストーリーの描画を検証
 ```
 
@@ -36,7 +34,7 @@ pnpm test:uiux        # Vitest addon（ブラウザモード・Chromium）で全
 
 - `.husky/pre-commit` が `fnm env --use-on-cd` で Node を切り替えたうえで `lint:format` → `lint:style` → `lint:script`
   → `lint:type` を実行する（テストはコミット時には走らない）。
-- CI（`.github/workflows/ci.yml`）は PR（opened / synchronize / reopened）で `build:pages` → GitHub Pages デプロイ →
+- CI（`.github/workflows/ci.yml`）は PR（opened / synchronize / reopened）で `generate` → GitHub Pages デプロイ →
   lint 4種（format/style/script/type）→ `test:uiux` → `test:unit` → `test:e2e` を実行する。main への push ではトリガーされない。
 
 ## アーキテクチャ

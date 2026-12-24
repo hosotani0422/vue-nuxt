@@ -1,3 +1,4 @@
+import fs from "fs";
 import path from "path";
 import { defineNuxtConfig } from "nuxt/config";
 import tailwindcss from "@tailwindcss/vite";
@@ -5,11 +6,20 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineNuxtConfig({
   ssr: process.env.npm_lifecycle_event !== `generate`,
   srcDir: `app`,
-  buildDir: `./.nuxt`,
+  buildDir: `./generate/.nuxt`,
   nitro: {
     output: {
-      dir: `./.output`,
-      publicDir: `./dist`,
+      dir: `./generate/.output`,
+      publicDir: `./generate/dist`,
+    },
+  },
+  hooks: {
+    // Nuxtが静的生成時にルート直下へ自動作成するdistリンクを削除（実体はgenerate/dist）
+    close: () => {
+      const link = path.resolve(__dirname, `dist`);
+      if (fs.lstatSync(link, { throwIfNoEntry: false })?.isSymbolicLink()) {
+        fs.unlinkSync(link);
+      }
     },
   },
   app: {
@@ -40,9 +50,6 @@ export default defineNuxtConfig({
   },
   pwa: {
     registerType: `autoUpdate`,
-    workbox: {
-      navigateFallbackDenylist: [/\/storybook\//],
-    },
     manifest: {
       id: `jp.memotea`,
       name: `Memotea`,

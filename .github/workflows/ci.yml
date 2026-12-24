@@ -25,11 +25,11 @@ jobs:
       - name: Install Dependency
         run: pnpm install
       - name: Build App
-        run: pnpm build:pages
+        run: pnpm generate
       - name: Upload App
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./generate/dist
       - name: Deploy App
         uses: actions/deploy-pages@v4
       - name: Lint Prettier
