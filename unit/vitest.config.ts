@@ -9,6 +9,9 @@ export default defineConfig({
     globals: true,
     include: [`unit/test/**/*.test.ts`],
     environment: `happy-dom`,
+    coverage: {
+      reportsDirectory: `./generate/coverage`,
+    },
     execArgv: [`--no-experimental-webstorage`],
     alias: {
       "@": path.join(import.meta.dirname, `../app`),

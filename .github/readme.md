@@ -3,9 +3,9 @@
 ## インストール
 
 - Node.js - JS実行環境\
-  LTSの最新バージョンを選択（.nvmrcファイルに正確な値を記載）\
+  LTSの最新バージョンを選択（package.jsonのengines.nodeに正確な値を記載）\
   ※ Node.jsを直接使用するよりNode.jsのバージョン管理を使用することを推奨\
-  お勧めはfnm（.nvmrcファイルで自動切り替えが可能）
+  お勧めはfnm（package.jsonのengines.nodeで自動切り替えが可能）
 
 - pnpm - パッケージ管理\
   インストール
@@ -73,6 +73,5 @@
   これらが正常に動作しない場合マージは回避される
 
 - UI管理\
-  GitHubのPRマージ時にアプリとStorybookのデプロイが行われる為、以下URLにて動作確認可能\
+  GitHubのPRマージ時にアプリのデプロイが行われる為、以下URLにて動作確認可能\
   https://hosotani422.github.io/vue-nuxt/
-  https://hosotani422.github.io/vue-nuxt/storybook/

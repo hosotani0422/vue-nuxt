@@ -107,7 +107,7 @@ export default eslintTs.config(
     files: [`**/*.{js,jsx,ts,tsx,vue}`],
   },
   {
-    ignores: [`.nuxt/`, `.output/`, `dist`, `.storybook/`, `coverage/`],
+    ignores: [`generate/`],
   },
   eslintJs.configs.recommended,
   ...eslintTs.configs.recommended,
