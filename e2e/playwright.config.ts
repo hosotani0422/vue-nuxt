@@ -14,6 +14,8 @@ export default defineConfig({
   testDir: `./test`,
   // Glob patterns or regular expressions that match test files.
   testMatch: `*.spec.ts`,
+  // Folder for test artifacts, relative to this configuration file.
+  outputDir: `../generate/test-results`,
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
